@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 14:20:24 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/04 17:23:51 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/06 17:41:47 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,26 @@ int	ft_put_str(char *str)
 	int	len;
 
 	len = ft_strlen(str);
-		write(1, str, len);
+	if (!str)
+	{
+		write(1, "(null)", 6);
+		return (6);
+	}
+	write(1, str, len);
+	return (len);
+}
+
+int	ft_get_mem_adress(char *str, char *base)
+{
+	int	len;
+
+	len = 2;
+	if (!str)
+	{
+		write(1, "(nil)", 5);
+		return (5);
+	}
+	write(1, "0x", len);
+	len += ft_put_hexa_nbr_mem((unsigned long long)str, base);
 	return (len);
 }

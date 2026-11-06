@@ -7,14 +7,14 @@ ARFLAGS= rcs
 SRCS=	ft_printf.c \
 		mini_libft.c \
 		ft_put_chars.c \
-		main.c \
+		ft_put_nbrs.c \
 
-OBJS= $(SRCS:.c=$(OBJDIR).o)
+OBJS= $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CCFLAGS) $^ -o $@
+	$(AR) $(ARFLAGS) $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

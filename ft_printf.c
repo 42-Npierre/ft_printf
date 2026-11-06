@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:09:48 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/04 17:56:46 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/06 17:21:24 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,20 +21,23 @@ static int	detect_conv(size_t i, const char *conv, va_list args)
 		len = ft_put_char(va_arg(args, int));
 	else if(conv[i] == 's')
 		len = ft_put_str(va_arg(args, char *));
-	// else if(conv[i] == 'p')
-	// 	len = ft_get_mem_adress();
-	// else if(conv[i] == 'd')
-	// 	len = ft_put_nbr();
-	// else if(conv[i] == 'i')
-	// 	len = ft_put_nbr();
-	// else if(conv[i] == 'u')
-	// 	len = ft_put_unbr();
-	// else if(conv[i] == 'x')
-	// 	len = ft_put_hexa_nbr();
-	// else if(conv[i] == 'X')
-	// 	len = ft_put_hexa_nbr();
-	// else if(conv[i] == '%')
-	// 	write(1, "%", 1);
+	else if(conv[i] == 'p')
+		len = ft_get_mem_adress(va_arg(args, void *), HEX_LOW);
+	else if(conv[i] == 'd')
+		len = ft_put_nbr(va_arg(args, int));
+	else if(conv[i] == 'i')
+		len = ft_put_nbr(va_arg(args, int));
+	else if(conv[i] == 'u')
+		len = ft_put_unbr(va_arg(args, unsigned int));
+	else if(conv[i] == 'x')
+		len = ft_put_hexa_nbr(va_arg(args, int), HEX_LOW);
+	else if(conv[i] == 'X')
+		len = ft_put_hexa_nbr(va_arg(args, int), HEX_UPP);
+	else if(conv[i] == '%')
+	{
+		len++;
+		write(1, "%", 1);
+	}
 	return (len);
 }
 
