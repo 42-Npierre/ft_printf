@@ -14,15 +14,17 @@
 
 > Execution
 >
-> Execute the followed command the use the library :
+> Execute the followed command to use the program :
 >>
->> `make all` : to create the static library nammed "libftprintf.a"
+>> `make all` : to create the static archive nammed "libftprintf.a"
 >>
 >> `make clean` to delete every ".o" files.
 >>
 >> `make fclean` to delete libftprintf.a as well.
 >>
 >> `make re` to delete every files ".o", libftprintf.a and recompile instantly.
+>
+> After that, compile with the libftprintf.a and a functionnal main to test the program !
 
 # Resources
 
