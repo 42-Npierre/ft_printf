@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 11:37:58 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/06 18:08:48 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/09 11:36:21 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,18 +62,19 @@ int	ft_put_unbr(unsigned int nb)
 int	ft_put_hexa_nbr(int nb, char *base)
 {
 	int	len;
+	unsigned int	n;
 
 	len = 0;
-
-	if (nb < 16)
+	n = nb;
+	if (n < 16)
 	{
 		len++;
-		write(1, &base[nb], 1);
+		write(1, &base[n], 1);
 	}
 	else
 	{
-		len += ft_put_hexa_nbr(nb / 16, base);
-		len += ft_put_hexa_nbr(nb % 16, base);
+		len += ft_put_hexa_nbr(n / 16, base);
+		len += ft_put_hexa_nbr(n % 16, base);
 	}
 	return (len);
 }
