@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:09:48 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/06 17:21:24 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/09 11:48:20 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,23 @@ static int	detect_conv(size_t i, const char *conv, va_list args)
 	int	len;
 
 	len = 0;
-	if(conv[i] == 'c')
+	if (conv[i] == 'c')
 		len = ft_put_char(va_arg(args, int));
-	else if(conv[i] == 's')
+	else if (conv[i] == 's')
 		len = ft_put_str(va_arg(args, char *));
-	else if(conv[i] == 'p')
+	else if (conv[i] == 'p')
 		len = ft_get_mem_adress(va_arg(args, void *), HEX_LOW);
-	else if(conv[i] == 'd')
+	else if (conv[i] == 'd')
 		len = ft_put_nbr(va_arg(args, int));
-	else if(conv[i] == 'i')
+	else if (conv[i] == 'i')
 		len = ft_put_nbr(va_arg(args, int));
-	else if(conv[i] == 'u')
+	else if (conv[i] == 'u')
 		len = ft_put_unbr(va_arg(args, unsigned int));
-	else if(conv[i] == 'x')
+	else if (conv[i] == 'x')
 		len = ft_put_hexa_nbr(va_arg(args, int), HEX_LOW);
-	else if(conv[i] == 'X')
+	else if (conv[i] == 'X')
 		len = ft_put_hexa_nbr(va_arg(args, int), HEX_UPP);
-	else if(conv[i] == '%')
+	else if (conv[i] == '%')
 	{
 		len++;
 		write(1, "%", 1);
@@ -41,7 +41,7 @@ static int	detect_conv(size_t i, const char *conv, va_list args)
 	return (len);
 }
 
-int ft_printf(const char *conv, ...)
+int	ft_printf(const char *conv, ...)
 {
 	va_list	args;
 	int		len;

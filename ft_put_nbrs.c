@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 11:37:58 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/09 11:36:21 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/09 11:51:16 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	ft_put_unbr(unsigned int nb)
 
 int	ft_put_hexa_nbr(int nb, char *base)
 {
-	int	len;
+	int				len;
 	unsigned int	n;
 
 	len = 0;

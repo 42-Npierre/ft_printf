@@ -1,5 +1,17 @@
-#ifndef PRINTF_H
-# define PRINTF_H
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/09 11:49:06 by npierre           #+#    #+#             */
+/*   Updated: 2026/11/09 11:50:52 by npierre          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
 # define HEX_UPP "0123456789ABCDEF"
 # define HEX_LOW "0123456789abcdef"
@@ -8,7 +20,6 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
-
 
 int		ft_printf(const char *conv, ...);
 int		intlen(int nb);
