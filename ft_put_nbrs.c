@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 11:37:58 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/09 11:51:16 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/13 15:06:16 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ int	ft_put_unbr(unsigned int nb)
 	}
 	else
 	{
-		len += ft_put_nbr(nb / 10);
-		len += ft_put_nbr(nb % 10);
+		len += ft_put_unbr(nb / 10);
+		len += ft_put_unbr(nb % 10);
 	}
 	return (len);
 }
