@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:09:48 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/09 11:48:20 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/21 01:16:43 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,12 @@ int	ft_printf(const char *conv, ...)
 
 	i = 0;
 	len = 0;
+	if (!conv)
+		return (-1);
 	va_start(args, conv);
 	while (conv[i])
 	{
-		if (conv[i] == '%' && ft_strchr("cspdiuxX%", conv[i]))
+		if (conv[i] == '%' && ft_strchr("cspdiuxX%", conv[i + 1]))
 		{
 			i++;
 			len += detect_conv(i, conv, args);
