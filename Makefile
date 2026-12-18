@@ -1,7 +1,6 @@
 NAME= libftprintf.a
 CC= cc
 CFLAGS= -Wall -Werror -Wextra
-DEBUGFLAG = -g
 AR= ar
 ARFLAGS= rcs
 SRCS=	ft_printf.c \
@@ -19,9 +18,6 @@ $(NAME): $(OBJS)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-debug: $(NAME)
-	$(CC) $(CFLAGS) $(DEBUGFLAG) $^ -o $@
-
 clean:
 	rm -f $(OBJS)
 
@@ -30,4 +26,4 @@ fclean:	clean
 
 re: fclean all
 
-.PHONY: all debug clean fclean re
+.PHONY: all clean fclean re
